@@ -1,0 +1,16 @@
+- generic [ref=e3]:
+  - heading "쇼핑 리스트" [level=1] [ref=e4]
+  - generic [ref=e5]:
+    - textbox "아이템을 입력하세요" [ref=e6]
+    - button "추가" [active] [ref=e7] [cursor=pointer]
+  - list [ref=e9]:
+    - listitem [ref=e10]:
+      - generic [ref=e11] [cursor=pointer]:
+        - checkbox "우유" [ref=e12]
+        - generic [ref=e13]: 우유
+      - button "삭제" [ref=e14] [cursor=pointer]
+    - listitem [ref=e20]:
+      - generic [ref=e21] [cursor=pointer]:
+        - checkbox "식빵" [ref=e22]
+        - generic [ref=e23]: 식빵
+      - button "삭제" [ref=e24] [cursor=pointer]

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp:*)",
+      "WebSearch",
+      "Read(//private/tmp/**)",
+      "Bash(npm create:*)",
+      "Bash(cp -rn /tmp/study06-temp/. /Users/minkyun-jobis/Desktop/VibdCoding/Study-06/)",
+      "Bash(rm -rf /tmp/study06-temp)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "mcp__plugin_playwright_playwright__browser_type",
+      "mcp__plugin_playwright_playwright__browser_click",
+      "Bash(gh auth:*)",
+      "Bash(brew install:*)",
+      "Bash(git --version)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

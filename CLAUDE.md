@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-쇼핑 리스트 웹 앱 — React 19 + TypeScript + Vite로 구성된 SPA. 아이템 추가/삭제/체크 기능을 제공한다.
+쇼핑 리스트 웹 앱 — React 19 + TypeScript + Vite로 구성된 SPA. 아이템 추가/삭제/체크 기능을 제공하며, Supabase를 백엔드 데이터베이스로 사용한다.
 
 ## Commands
 
@@ -17,7 +17,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Vite + React + TypeScript** SPA (ESM, `"type": "module"`)
 - 단일 컴포넌트 구조: `src/App.tsx`에 모든 상태와 UI가 포함됨
-- 상태 관리: React `useState`로 로컬 상태만 사용 (서버/DB 없음)
+- **Supabase** 연동: `src/supabaseClient.ts`에서 클라이언트 생성, `shopping_items` 테이블 사용
+  - 테이블 스키마: `id` (bigint, auto), `name` (text), `checked` (boolean), `created_at` (timestamptz)
+  - RLS 활성화, 익명 접근 허용 정책 적용
+- 환경 변수: `.env` 파일에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 설정 필요 (`.env.example` 참고)
 - 스타일: CSS 변수 기반, 다크모드 자동 지원 (`prefers-color-scheme`)
   - `src/index.css` — 전역 변수 및 리셋
   - `src/App.css` — 컴포넌트 스타일

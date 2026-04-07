@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { supabase } from './supabaseClient'
 import './App.css'
 
 interface ShoppingItem {
@@ -10,27 +11,62 @@ interface ShoppingItem {
 function App() {
   const [items, setItems] = useState<ShoppingItem[]>([])
   const [input, setInput] = useState('')
+  const [loading, setLoading] = useState(true)
 
-  const addItem = () => {
+  useEffect(() => {
+    fetchItems()
+  }, [])
+
+  const fetchItems = async () => {
+    const { data, error } = await supabase
+      .from('shopping_items')
+      .select('id, name, checked')
+      .order('created_at', { ascending: true })
+    if (!error && data) setItems(data)
+    setLoading(false)
+  }
+
+  const addItem = async () => {
     const name = input.trim()
     if (!name) return
-    setItems([...items, { id: Date.now(), name, checked: false }])
-    setInput('')
+    const { data, error } = await supabase
+      .from('shopping_items')
+      .insert({ name, checked: false })
+      .select()
+      .single()
+    if (!error && data) {
+      setItems([...items, data])
+      setInput('')
+    }
   }
 
-  const toggleItem = (id: number) => {
-    setItems(items.map(item =>
-      item.id === id ? { ...item, checked: !item.checked } : item
-    ))
+  const toggleItem = async (id: number, checked: boolean) => {
+    const { error } = await supabase
+      .from('shopping_items')
+      .update({ checked: !checked })
+      .eq('id', id)
+    if (!error) {
+      setItems(items.map(item =>
+        item.id === id ? { ...item, checked: !item.checked } : item
+      ))
+    }
   }
 
-  const deleteItem = (id: number) => {
-    setItems(items.filter(item => item.id !== id))
+  const deleteItem = async (id: number) => {
+    const { error } = await supabase
+      .from('shopping_items')
+      .delete()
+      .eq('id', id)
+    if (!error) {
+      setItems(items.filter(item => item.id !== id))
+    }
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') addItem()
   }
+
+  if (loading) return <div className="app"><p className="empty">로딩 중...</p></div>
 
   return (
     <div className="app">
@@ -53,7 +89,7 @@ function App() {
               <input
                 type="checkbox"
                 checked={item.checked}
-                onChange={() => toggleItem(item.id)}
+                onChange={() => toggleItem(item.id, item.checked)}
               />
               <span className="item-name">{item.name}</span>
             </label>
